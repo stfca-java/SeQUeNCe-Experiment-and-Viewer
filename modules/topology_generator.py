@@ -114,11 +114,31 @@ def generate_topology_file(edges_file, output_file,
                            stop_time_ps=default_stop_time_ps):
     """Read an edges text file and write a topology json. Routers come from the edges."""
     edges = read_edges_file(edges_file)
+    return generate_topology_from_edges(edges, output_file, memories_per_router,
+                                        link_attenuation, classical_delay_ps, stop_time_ps)
+
+
+def generate_topology_from_edges(edges, output_file,
+                                 memories_per_router=default_memories_per_router,
+                                 link_attenuation=default_link_attenuation,
+                                 classical_delay_ps=default_classical_delay_ps,
+                                 stop_time_ps=default_stop_time_ps):
+    """Write a topology json from a list of (router1, router2, km). Routers come from the edges."""
+    topology = build_topology_from_edges(edges, memories_per_router, link_attenuation,
+                                         classical_delay_ps, stop_time_ps)
+    save_topology(topology, output_file)
+    return topology
+
+
+def build_topology_from_edges(edges,
+                              memories_per_router=default_memories_per_router,
+                              link_attenuation=default_link_attenuation,
+                              classical_delay_ps=default_classical_delay_ps,
+                              stop_time_ps=default_stop_time_ps):
+    """Return the topology dict for a list of (router1, router2, km), without saving it."""
     router_names = routers_from_edges(edges)
 
     nodes = make_nodes(router_names, memories_per_router)
     qconnections = make_qconnections(edges, link_attenuation)
     cconnections = make_cconnections(router_names, classical_delay_ps)
-    topology = build_topology(nodes, qconnections, cconnections, stop_time_ps)
-    save_topology(topology, output_file)
-    return topology
+    return build_topology(nodes, qconnections, cconnections, stop_time_ps)
