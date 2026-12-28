@@ -1,0 +1,26 @@
+# Python packages for the SeQUeNCe topology viewer and experiments.
+#
+# Needs Python 3.12, 3.13 or 3.14 (SeQUeNCe 1.3.1 won't install on anything else).
+# Install into a virtual environment from this folder:
+#
+#   py -3.13 -m venv .venv                           (Windows)
+#   .venv\Scripts\python -m pip install -r requirements.txt
+#
+#   python3 -m venv .venv                            (macOS / Linux)
+#   .venv/bin/python -m pip install -r requirements.txt
+#
+# Also needed, but not installed by pip:
+#   - Tk, which comes with the python.org installers for Windows and macOS
+#     (on Linux install python3-tk).
+#   - Graphviz, for the topology pictures. Get it from https://graphviz.org/download/
+#     and make sure its bin folder (with dot) is on PATH.
+#
+# Only the packages this code imports are listed, pinned to versions tested
+# together, so every machine gets the same simulator and the same results.
+# pip installs their own dependencies (numpy, Jupyter and so on) automatically.
+
+sequence==1.3.1     # quantum network simulator
+graphviz==0.21      # topology pictures (Python side of Graphviz)
+matplotlib==3.11.2  # stats charts
+networkx==3.7       # shortest-path routing in code/experiment.py
+scipy==1.18.1       # binomial test in code/experiment.py
