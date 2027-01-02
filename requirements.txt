@@ -1,7 +1,8 @@
 # Python packages for the SeQUeNCe topology viewer and experiments.
 #
 # Needs Python 3.12, 3.13 or 3.14 (SeQUeNCe 1.3.1 won't install on anything else).
-# Install into a virtual environment from this folder:
+# On Windows, start.cmd installs these into .venv by itself the first time it runs.
+# To install them into a virtual environment by hand, from this folder:
 #
 #   py -3.13 -m venv .venv                           (Windows)
 #   .venv\Scripts\python -m pip install -r requirements.txt
