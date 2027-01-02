@@ -37,6 +37,6 @@ A trial that purifies makes thousands of events, so its replay goes one fidelity
 
 ## Stats
 
-**Show stats** charts the newest run: Bell pairs delivered, delivered over time, the share of link attempts that failed on each link of the Dijkstra path, and fidelity after swaps, purifying and delivery. Each chart says in plain words how to read it, for an audience new to quantum networks, and **Show** picks one chart at a time to walk through. Pick an older run or **Compare all runs** from the list, save the charts as a PNG, or replay a run in the viewer. It also runs on its own: `python -m modules.stats`, or `python -m modules.stats --save charts.png`.
+**Show stats** shows six simple bar charts, one bar per trial: Bell pairs delivered, pairs per second, time to the first pair, average fidelity, link attempts that failed, and link pairs used per delivered pair. They only need each trial's summary numbers, so they work for any run on any topology. **Show** picks one chart at a time, and **Compare all runs** puts every saved run side by side, oldest on the left. A table above the charts lists the same numbers. Save the charts as a PNG, or replay a run in the viewer. It also runs on its own: `python -m modules.stats`, or `python -m modules.stats --save charts.png`.
 
 [SeQUeNCe license](env/LICENSE-SeQUeNCe)
