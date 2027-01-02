@@ -6,16 +6,17 @@ A desktop app for viewing SeQUeNCe topology JSON files.
 
 Requires Python 3.12, 3.13 or 3.14 with Tk (included in the python.org installers), plus [Graphviz](https://graphviz.org/download/) with its `bin` folder (where `dot` is) on PATH.
 
-Install the Python packages into a virtual environment in this folder:
+On Windows, double-click `start.cmd`. The first time, it makes a virtual environment in `.venv` in this folder and installs `requirements.txt` into it, which takes a few minutes. After that it opens straight away, and it installs again by itself when `requirements.txt` changes. Choose **Load file** to open a topology.
+
+To set it up by hand instead, or on macOS or Linux:
 
 ```
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python app.py
 ```
 
-On macOS or Linux use `python3 -m venv .venv` and `.venv/bin/python -m pip install -r requirements.txt`.
-
-Double-click `start.cmd` on Windows (it uses `.venv` when there is one) or run `.venv\Scripts\python app.py`. Choose **Load file** to open a topology.
+On macOS or Linux use `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/python app.py`.
 
 The topology preview uses the experiment replay’s node layout, link distances in kilometres, and small square markers for Bell-state measurement (BSM) stations. **Show BSM nodes** expands those markers in either view.
 
